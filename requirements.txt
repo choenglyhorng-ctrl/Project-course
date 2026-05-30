@@ -1,0 +1,6 @@
+
+
+flask 
+pymysql
+get_db
+config
