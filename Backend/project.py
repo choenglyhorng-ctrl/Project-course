@@ -19,17 +19,26 @@ def get_db():
 def index():
     return "Hello welcome to my Project Course."
 
-
 @app.route("/course")
 def products():
     conn = get_db()
     cursor = conn.cursor()
-    query = "SELECT * FROM `courses`"
+    query = "SELECT * FROM courses"
     cursor.execute(query)
     courses = cursor.fetchall()
     cursor.close()
-    conn.close()
     return render_template("course.html", courses=courses)
+
+# @app.route("/course")
+# def products():
+#     conn = get_db()
+#     cursor = conn.cursor()
+#     query = "SELECT * FROM `courses`"
+#     cursor.execute(query)
+#     courses = cursor.fetchall()
+#     cursor.close()
+#     conn.close()
+#     return render_template("course.html", courses=courses)
 
 
 @app.route("/show")

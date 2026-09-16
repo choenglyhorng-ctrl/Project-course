@@ -7,60 +7,154 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Edit Course</title>
-    
+
+    <!-- Google Fonts (Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
     
+    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-    
+
     <style>
+        :root {
+            --primary-color: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --focus-ring: rgba(99, 102, 241, 0.2);
+        }
+
         body {
-            background: linear-gradient(135deg, #47366f, #527f8e, #343d41);
+            background: var(--bg-gradient);
             min-height: 100vh;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
         }
+
         .edit-card {
-            background: #ffffff;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2) !important;
-            padding: 2.5rem;
-            border: none;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35) !important;
+            padding: 3rem 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease;
         }
+
+        .card-header-custom {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .icon-badge {
+            width: 48px;
+            height: 48px;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-color);
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
         .form-label {
-            font-size: 0.8rem;
-            letter-spacing: 0.6px;
-            color: #4a5568;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            color: #475569;
+            margin-bottom: 0.5rem;
         }
+
         .form-control, .input-group-text {
-            border-color: #e2e8f0;
-            padding: 0.65rem 0.9rem;
-            border-radius: 8px;
+            border: 1.5px solid var(--border-color);
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
             background-color: #f8fafc;
+            font-size: 0.95rem;
+            color: #1e293b;
+            transition: all 0.2s ease-in-out;
         }
+
+        .form-control::placeholder {
+            color: #94a3b8;
+        }
+
         .form-control:focus {
             background-color: #ffffff;
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px var(--focus-ring);
         }
+
+        .input-group .input-group-text {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+            border-right: none;
+            background-color: #f1f5f9;
+            color: var(--text-muted);
+        }
+
         .input-group .form-control {
             border-top-left-radius: 0;
             border-bottom-left-radius: 0;
         }
+
+        .input-group:focus-within .input-group-text {
+            border-color: var(--primary-color);
+        }
+
         .btn-save {
-            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            background: var(--primary-color);
             border: none;
+            color: white;
+            border-radius: 12px;
+            padding: 0.75rem 1.75rem;
+            font-weight: 600;
             transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
         }
+
         .btn-save:hover {
-            background: linear-gradient(135deg, #0072ff, #0052d4);
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(0, 114, 255, 0.3);
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+            color: white;
         }
+
+        .btn-save:active {
+            transform: translateY(0);
+        }
+
         .btn-cancel {
-            border-radius: 8px;
+            border-radius: 12px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            border: 1.5px solid var(--border-color);
+            color: #64748b;
+            background: transparent;
             transition: all 0.2s;
         }
+
         .btn-cancel:hover {
             background-color: #f1f5f9;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+
+        @media (max-width: 576px) {
+            .edit-card {
+                padding: 1.75rem 1.25rem;
+            }
         }
     </style>
 </head>
@@ -70,69 +164,79 @@
         <div class="row justify-content-center">
             <div class="col-12 col-md-10 col-lg-7">
                 <div class="card edit-card">
-                    
-                    <div class="mb-4 pb-3 border-bottom">
-                        <h2 class="fw-bold text-dark m-0 d-flex align-items-center gap-2">
-                            <i class="bi bi-pencil-square text-primary"></i> Edit Course Details
-                        </h2>
+
+                    <!-- Header -->
+                    <div class="card-header-custom pb-3 border-bottom">
+                        <div class="icon-badge">
+                            <i class="bi bi-pencil-square"></i>
+                        </div>
+                        <h3 class="fw-bold text-dark m-0">Edit Course Details</h3>
                         <p class="text-muted small m-0 mt-1">Modify the course parameters below. All changes are saved instantly upon submitting.</p>
                     </div>
-                    
+
+                    <!-- Form -->
                     <form method="post" action="/update/{{course.id}}">
-                        
-                        <div class="mb-3">
-                            <label for="title" class="form-label fw-bold text-uppercase">
+
+                        <!-- Title -->
+                        <div class="mb-4">
+                            <label for="title" class="form-label text-uppercase">
                                 <i class="bi bi-type text-primary me-1"></i> Course Title
                             </label>
                             <input value="{{course.title}}" type="text" name="title" id="title" class="form-control fw-semibold" placeholder="e.g. Introduction to Python" required />
                         </div>
-                        
-                        <div class="mb-3">
-                            <label for="description" class="form-label fw-bold text-uppercase">
+
+                        <!-- Description -->
+                        <div class="mb-4">
+                            <label for="description" class="form-label text-uppercase">
                                 <i class="bi bi-justify-left text-primary me-1"></i> Description
                             </label>
                             <textarea name="description" id="description" class="form-control" rows="4" placeholder="Describe what the course covers...">{{course.description}}</textarea>
                         </div>
-                        
+
+                        <!-- Price & Professor -->
                         <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label for="price" class="form-label fw-bold text-uppercase">
+                            <div class="col-md-6 mb-4">
+                                <label for="price" class="form-label text-uppercase">
                                     <i class="bi bi-currency-dollar text-primary me-1"></i> Price
                                 </label>
                                 <div class="input-group">
-                                    <span class="input-group-text bg-light text-muted fw-bold">$</span>
+                                    <span class="input-group-text fw-bold">$</span>
                                     <input value="{{course.price}}" type="number" step="0.01" name="price" id="price" class="form-control fw-bold text-success" placeholder="0.00" required />
                                 </div>
                             </div>
-                            
-                            <div class="col-md-6 mb-3">
-                                <label for="professor" class="form-label fw-bold text-uppercase">
+
+                            <div class="col-md-6 mb-4">
+                                <label for="professor" class="form-label text-uppercase">
                                     <i class="bi bi-person-badge text-primary me-1"></i> Professor
                                 </label>
                                 <input value="{{course.professor}}" type="text" name="professor" id="professor" class="form-control" placeholder="Professor Name" />
                             </div>
                         </div>
-                        
+
+                        <!-- Video URL -->
                         <div class="mb-4">
-                            <label for="video_url" class="form-label fw-bold text-uppercase">
+                            <label for="video_url" class="form-label text-uppercase">
                                 <i class="bi bi-link-45deg text-primary me-1"></i> Video URL
                             </label>
                             <input value="{{course.video_url}}" type="url" name="video_url" id="video_url" class="form-control" placeholder="https://example.com/video" />
                         </div>
 
-                        <div class="d-flex justify-content-end gap-2 border-top pt-3 mt-4">
-                            <a href="/course" class="btn btn-outline-secondary btn-cancel px-4 py-2 fw-semibold">Cancel</a>
-                            <button type="submit" class="btn btn-primary btn-save px-4 py-2 fw-semibold shadow-sm rounded-3">
-                                <i class="bi bi-check-circle-fill me-1"></i> Save Changes
+                        <!-- Action Buttons -->
+                        <div class="d-flex justify-content-end gap-2 border-top pt-4 mt-2">
+                            <a href="/course" class="btn btn-cancel">Cancel</a>
+                            <button type="submit" class="btn btn-save d-flex align-items-center gap-2">
+                                <i class="bi bi-check-circle-fill"></i> Save Changes
                             </button>
                         </div>
                     </form>
+
                 </div>
             </div>  
         </div>
     </div>
-    
+
+    <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-    
+
 </body>
 </html>
